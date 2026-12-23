@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>South Asia Belt and Road Tracker</title>
-<meta name="claude:search" content="A tracker of China-backed Belt and Road projects in South Asia. Readers filter by country and status, search, and open the source behind each entry. It is a table with a clickable status bar.">
+<title>Belt and Road Project Tracker</title>
+<meta name="claude:search" content="A tracker of China-backed Belt and Road projects around the world. Readers filter by country and status, search, and open the source behind each entry. It is a table with a clickable status bar.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2ef;--card:#fff;--ink:#142b3a;--mute:#52656f;--line:#c8d3ce;--Completed:#1f7a5a;--Operating:#2563a8;--Delayed:#a86a00;--Dropped:#b03a48;--Verify:#6b6480;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c24;--card:#182832;--ink:#e6efec;--mute:#9fb2ba;--line:#324752;--Completed:#5cc79f;--Operating:#7db3f0;--Delayed:#e5ad4a;--Dropped:#f08791;--Verify:#b7aed0;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101c24;--card:#182832;--ink:#e6efec;--mute:#9fb2ba;--line:#324752;--Completed:#5cc79f;--Operating:#7db3f0;--Delayed:#e5ad4a;--Dropped:#f08791;--Verify:#b7aed0;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2ef;--card:#fff;--ink:#142b3a;--mute:#52656f;--line:#c8d3ce;--Completed:#1f7a5a;--Operating:#2563a8;--Delayed:#a86a00;--Dropped:#b03a48;--Verify:#6b6480;--Ongoing:#0f7c8c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101c24;--card:#182832;--ink:#e6efec;--mute:#9fb2ba;--line:#324752;--Completed:#5cc79f;--Operating:#7db3f0;--Delayed:#e5ad4a;--Dropped:#f08791;--Verify:#b7aed0;--Ongoing:#5cc8d8;color-scheme:dark}}
+:root[data-theme=dark]{--Ongoing:#5cc8d8;--bg:#101c24;--card:#182832;--ink:#e6efec;--mute:#9fb2ba;--line:#324752;--Completed:#5cc79f;--Operating:#7db3f0;--Delayed:#e5ad4a;--Dropped:#f08791;--Verify:#b7aed0;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Source Sans 3",sans-serif}
 main{max-width:960px;margin:auto;padding:32px 16px}
@@ -33,8 +33,8 @@ a{color:var(--Operating)}
 </head>
 <body>
 <main>
-<h1>South Asia Belt and Road Tracker</h1>
-<p>A starter list of China-backed projects and what has happened to them. Last compiled 23 December 2026.</p>
+<h1>Belt and Road Project Tracker</h1>
+<p>A selection of major China-backed projects around the world and what has happened to them. It is not a complete list. For project-level research, search <a href="https://aiddata.org/china-development-finance" target="_blank" rel="noopener">AidData’s database of Chinese development finance</a>. Last compiled 23 December 2026.</p>
 <div id="bar"></div>
 <div class="f">
 <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
@@ -47,8 +47,19 @@ a{color:var(--Operating)}
 <p>Values are as reported by the linked source and are not adjusted for inflation. “Completed” and “Operating” say nothing about commercial success. Statuses rest on a first pass of news and think-tank reports, some of them old, so check them before citing.</p>
 </main>
 <script>
-const S={pp:["ProPakistani, 2026","https://propakistani.pk/2026/08/24/cpec-45-projects-completed-worth-25-61-billion-major-schemes-still-delayed/"],gov:["CPEC Secretariat","https://cpec.gov.pk/"],news:["The News","https://www.thenews.pk/print/1411413-cpec-brings-261-000-jobs-as-china-pakistan-ties-turn-75"],dt:["Daily Times, 2025","https://dailytimes.com.pk/1416933/cpec-projects-accelerated-across-balochistan/"],tt:["Taipei Times, 2026","https://www.taipeitimes.com/News/editorials/archives/2026/10/29/2003866793"],ai:["AIDIA","https://aidiaasia.org/sri-lanka-walks-tightrope-on-chinese-investments-amid-global-scrutiny"],gv:["Global Voices, 2025","https://globalvoices.org/2025/05/11/bridges-or-bargains-examining-india-and-chinas-infrastructure-expansion-in-south-asia/"],an:["Asia News Network","https://asianews.network/nine-years-on-bri-in-nepal-remains-a-promise-unfulfilled/"]};
+const S={hk:["Hong Kong Belt and Road Office","https://www.beltandroad.gov.hk/en/whitepaper.html"],sz:["Sanchez & Co., 2025","https://www.sanchez.vc/geocoded-special-reports/the-state-of-chinas-belt-and-road-initiative-august-2025"],ac:["Asian Century PH, 2026","https://asiancenturyph.substack.com/p/belt-and-road-initiative-bri-success"],tx:["Tianxia Gongchang, 2026","https://faxiangongchang.com/en/reports/china-high-speed-rail-summit-2026"],pp:["ProPakistani, 2026","https://propakistani.pk/2026/08/24/cpec-45-projects-completed-worth-25-61-billion-major-schemes-still-delayed/"],gov:["CPEC Secretariat","https://cpec.gov.pk/"],news:["The News","https://www.thenews.pk/print/1411413-cpec-brings-261-000-jobs-as-china-pakistan-ties-turn-75"],dt:["Daily Times, 2025","https://dailytimes.com.pk/1416933/cpec-projects-accelerated-across-balochistan/"],tt:["Taipei Times, 2026","https://www.taipeitimes.com/News/editorials/archives/2026/10/29/2003866793"],ai:["AIDIA","https://aidiaasia.org/sri-lanka-walks-tightrope-on-chinese-investments-amid-global-scrutiny"],gv:["Global Voices, 2025","https://globalvoices.org/2025/05/11/bridges-or-bargains-examining-india-and-chinas-infrastructure-expansion-in-south-asia/"],an:["Asia News Network","https://asianews.network/nine-years-on-bri-in-nepal-remains-a-promise-unfulfilled/"]};
 const D=[
+["China–Laos Railway","Laos","Transport","Not listed","Operating","1,035 km line from Kunming to Vientiane, open since 2021.","hk"],
+["Jakarta–Bandung High-Speed Railway","Indonesia","Transport","$5.6bn","Operating","Opened in 2023 after delays and cost overruns.","sz"],
+["East Coast Rail Link","Malaysia","Transport","Not listed","Ongoing","665 km line; first phase was reported due around December 2026.","ac"],
+["China–Thailand railway","Thailand","Transport","Not listed","Ongoing","Reported under construction.","ac"],
+["China–Kyrgyzstan–Uzbekistan Railway","Kyrgyzstan and Uzbekistan","Transport","Not listed","Ongoing","Corridor linking China with Central Asia.","tx"],
+["Mombasa–Nairobi Railway","Kenya","Transport","$3.8bn","Operating","Mostly financed by China Exim Bank.","sz"],
+["Ethiopia–Djibouti Railway","Ethiopia and Djibouti","Transport","$4.2bn","Operating","Loan-financed cross-border line.","sz"],
+["Chancay Port","Peru","Port","$3.4bn","Operating","Pacific port shortening shipping time to Asia.","sz"],
+["Piraeus Port","Greece","Port","Not listed","Operating","Controlled by COSCO.","sz"],
+["Belgrade–Budapest Railway","Serbia and Hungary","Transport","$2.6bn","Verify","Current status of each section still to be checked.","sz"],
+["Trieste rail hub","Italy","Transport","Not listed","Dropped","Reported cancelled after Italy left the initiative.","sz"],
 ["Multan–Sukkur Motorway (M-5)","Pakistan","Transport","$2.8bn","Completed","392 km motorway.","pp"],
 ["Lahore Orange Line Metro","Pakistan","Transport","$1.6bn","Completed","27 km urban rail line.","pp"],
 ["Sahiwal coal power plant","Pakistan","Energy","About $1.9bn","Completed","1,320 MW plant in Punjab.","gov"],
@@ -66,10 +77,11 @@ const D=[
 const $=id=>document.getElementById(id);
 let st="";
 [...new Set(D.map(d=>d[1]))].forEach(c=>$("c").add(new Option(c)));
-["Completed","Operating","Delayed","Dropped","Verify"].forEach(s=>{
+const L={Delayed:"On hold or delayed",Verify:"To verify"};
+["Completed","Operating","Ongoing","Delayed","Dropped","Verify"].forEach(s=>{
 const b=document.createElement("button");
 b.style.setProperty("--c",`var(--${s})`);
-b.innerHTML=`<b>${D.filter(d=>d[4]==s).length}</b>${s=="Verify"?"To verify":s}`;
+b.innerHTML=`<b>${D.filter(d=>d[4]==s).length}</b>${L[s]||s}`;
 b.setAttribute("aria-pressed","false");
 b.onclick=()=>{st=st==s?"":s;[...$("bar").children].forEach(x=>x.setAttribute("aria-pressed",x==b&&st!=""));draw()};
 $("bar").append(b)});
@@ -77,7 +89,7 @@ function draw(){
 const q=$("q").value.toLowerCase(),c=$("c").value;
 const r=D.filter(d=>(!st||d[4]==st)&&(!c||d[1]==c)&&d.join(" ").toLowerCase().includes(q));
 $("n").textContent=r.length?`Showing ${r.length} of ${D.length} projects`:"No projects match. Clear the search or filters.";
-$("list").innerHTML=r.map(d=>`<li style="--c:var(--${d[4]})"><strong>${d[0]}</strong><span class="s">${d[4]=="Verify"?"To verify":d[4]}</span><div>${d[1]}, ${d[2].toLowerCase()}. Value: ${d[3]}</div><div>${d[5]} <a href="${S[d[6]][1]}" target="_blank" rel="noopener">${S[d[6]][0]}</a></div></li>`).join("")}
+$("list").innerHTML=r.map(d=>`<li style="--c:var(--${d[4]})"><strong>${d[0]}</strong><span class="s">${L[d[4]]||d[4]}</span><div>${d[1]}, ${d[2].toLowerCase()}. Value: ${d[3]}</div><div>${d[5]} <a href="${S[d[6]][1]}" target="_blank" rel="noopener">${S[d[6]][0]}</a></div></li>`).join("")}
 $("q").oninput=$("c").onchange=draw;
 draw();
 </script>
